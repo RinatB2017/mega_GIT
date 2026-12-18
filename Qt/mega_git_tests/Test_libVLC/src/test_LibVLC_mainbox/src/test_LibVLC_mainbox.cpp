@@ -150,7 +150,7 @@ bool MainBox::test()
 
     /* Create a media player playing environement */
     // mp = libvlc_media_player_new_from_media (m); //FIXME
-    mp = libvlc_media_player_new_from_media (inst, m);
+    mp = libvlc_media_player_new_from_media (inst, m, NULL, NULL);
     if(mp == NULL)
     {
         emit error("libvlc_media_player_new_from_media return NULL");
@@ -186,7 +186,7 @@ bool MainBox::test_rtsp()
     libvlc_media_t *m = nullptr;
 
     inst = libvlc_new (0, nullptr);
-    mp = libvlc_media_player_new(inst);
+    mp = libvlc_media_player_new(inst, NULL, NULL);
     // m = libvlc_media_new_location(inst, "rtsp://192.168.0.66:554/av0_0");    //FIXME
     m = libvlc_media_new_location("rtsp://192.168.0.66:554/av0_0");
     Q_ASSERT(m);

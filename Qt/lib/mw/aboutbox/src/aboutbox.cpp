@@ -193,7 +193,7 @@ void AboutBox::set_telegram(const QString &value)
 void AboutBox::set_github(const QString &value)
 {
     github = value;
-    ui->lbl_github->setText(QString("<a href='%1'>Github</a>").arg(telegram));
+    ui->lbl_github->setText(QString("<a href='%1'>Github</a>").arg(github));
     ui->lbl_github->setToolTip(github);
 }
 //--------------------------------------------------------------------------------

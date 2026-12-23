@@ -113,7 +113,8 @@ public:
     bool is_slot_exists(QWidget *obj,
                         const char *slot_sign);
 
-    bool is_letter_or_number(QByteArray ba);
+    bool is_letter_or_number(const QByteArray &ba);
+    // bool is_letter_or_number(QByteArray ba);
 
     static bool set_param(QString group_name,
                           QString name,

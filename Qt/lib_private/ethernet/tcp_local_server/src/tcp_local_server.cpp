@@ -133,7 +133,7 @@ void TCP_Server::input(QByteArray data)
     if(is_string)
     {
         QByteArray temp = data;
-        emit info(QString("TCP_Server::input: [%1")
+        emit info(QString("TCP_Server::input: [%1]")
                   .arg(temp.replace("\r", "").replace("\n", "").toUpper().data()));
         emit info(QString("clientConnection->write: [%1]")
                   .arg(temp.replace("\r", "").replace("\n", "").toUpper().data()));
@@ -145,6 +145,12 @@ void TCP_Server::input(QByteArray data)
         emit info(QString("clientConnection->write: [%1]")
                   .arg(data.toHex().toUpper().data()));
     }
+
+    if(!data.isEmpty())
+    {
+        emit hex_output(data);
+    }
+
     Q_ASSERT(clientConnection);
     if(clientConnection)
     {

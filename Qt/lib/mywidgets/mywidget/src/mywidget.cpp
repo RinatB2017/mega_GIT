@@ -198,19 +198,25 @@ void MyWidget::log(const QString &data)
 }
 //--------------------------------------------------------------------------------
 // строка или HEX - вот вопрос :)
-bool MyWidget::is_letter_or_number(QByteArray ba)
+bool MyWidget::is_letter_or_number(const QByteArray &ba)
 {
-    QString str = ba.data();
-    int len = str.length();
-    for(int n=0; n<len; n++)
+    // Отрезаем хвостовые нули — это C-string терминаторы
+    int end = ba.size();
+    while (end > 0 && ba[end - 1] == '\0')
+        --end;
+
+    // Блок из одних нулей: решайте сами. Для лога это "пусто/мусор",
+    // а не текст — пусть уходит в hex.
+    if (end == 0)
+        return false;
+
+    for (int i = 0; i < end; ++i)
     {
-        QChar s = str.at(n);
-        if(s != '\r' &&
-                s != '\n' &&
-                s != '\t')
-        {
-            if(!s.isPrint())    return false;
-        }
+        unsigned char c = static_cast<unsigned char>(ba[i]);
+        if (c == '\r' || c == '\n' || c == '\t')
+            continue;
+        if (c < 0x20 || c == 0x7F)      // встроенный управляющий байт → бинарь
+            return false;
     }
     return true;
 }

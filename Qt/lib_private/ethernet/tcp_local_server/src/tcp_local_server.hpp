@@ -48,6 +48,7 @@ public:
 signals:
     void port_is_active(bool);
     void output(const QByteArray &);
+    void hex_output(const QByteArray &);
 
 public slots:    
     bool createServerOnPort(const QHostAddress address, quint16 port);

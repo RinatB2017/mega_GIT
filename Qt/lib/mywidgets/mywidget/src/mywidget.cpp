@@ -900,7 +900,7 @@ void MyWidget::changeEvent(QEvent *event)
         break;
 
     case QEvent::StyleChange:
-        emit debug("StyleChange");
+        // emit debug("StyleChange");
         break;
 
     default:

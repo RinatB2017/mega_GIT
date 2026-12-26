@@ -63,6 +63,8 @@ int main(int argc, char *argv[])
     // QtSingleApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
     // QtSingleApplication::setAttribute(Qt::AA_UseHighDpiPixmaps);
 
+    QLoggingCategory::setFilterRules("qt.multimedia.ffmpeg.info=false");
+
     QtSingleApplication app(argc, argv);
     if(app.isRunning())
     {

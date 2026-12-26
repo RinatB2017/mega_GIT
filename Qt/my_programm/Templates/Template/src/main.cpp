@@ -42,6 +42,8 @@ int main(int argc, char *argv[])
     //set_signals();
 #endif
 
+    QLoggingCategory::setFilterRules("qt.multimedia.ffmpeg.info=false");
+
     set_codecs();
 #ifdef DEF_SINGLE_APP
     QtSingleApplication app(argc, argv);

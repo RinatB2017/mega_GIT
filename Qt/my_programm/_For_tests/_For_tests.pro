@@ -24,6 +24,7 @@ SOURCES += \
     main.cpp
 
 RESOURCES += \
+    $$PWD/music/music.qrc \
     $$PWD/themes/themes_css/themes_css.qrc \
     $$PWD/themes/themes_qss/themes_qss.qrc \
     $$PWD/images/bullets/bullets.qrc \
